@@ -1,0 +1,6 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+Analyse lexicale et dépendances des mesures DAX. Aucun calcul de moteur.
+Mesures sans cycle relevé dans le graphe des références    71
+Perimetres.dax    34 unités lexicales
+Verification.dax    421 unités lexicales

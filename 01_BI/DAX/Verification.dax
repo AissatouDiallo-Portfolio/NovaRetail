@@ -1,0 +1,29 @@
+// Aissatou Diallo / NovaRetail
+// Vue Requête DAX de Desktop. Lancer hors rôle après Actualiser.
+// Les résultats attendus proviennent des agrégats indépendants.
+// Le seuil autorise uniquement le dernier arrondi de centime.
+EVALUATE
+VAR Essais =
+    UNION(
+    ROW("Contrôle", "Chiffre d’affaires", "Attendu", 272094404, "Mesuré", CALCULATE([CA net], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Chiffre d’affaires N-1", "Attendu", 237539470, "Mesuré", CALCULATE([CA net N-1], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Résultat", "Attendu", 33339795, "Mesuré", CALCULATE([EBITDA], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Objectif", "Attendu", -5075858, "Mesuré", CALCULATE([Écart EBITDA], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Variation annuelle", "Attendu", -6500081, "Mesuré", CALCULATE([Delta EBITDA], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Réconciliation des effets", "Attendu", 0, "Mesuré", CALCULATE([Contrôle du pont], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Nord", "Attendu", 62159638, "Mesuré", CALCULATE([CA net], 'Dates'[Annee] = 2025, 'Regions'[Zone] = "Nord")),
+    ROW("Contrôle", "Web", "Attendu", 623565, "Mesuré", CALCULATE([EBITDA], 'Dates'[Annee] = 2025, 'Regions'[Zone] = "Web")),
+    ROW("Contrôle", "Janvier", "Attendu", 17735184, "Mesuré", CALCULATE([CA net], 'Dates'[Annee] = 2025, 'Dates'[Mois] = 1)),
+    ROW("Contrôle", "Projection 2026", "Attendu", 279370771, "Mesuré", CALCULATE([CA prévu], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Aucun choc", "Attendu", 0, "Mesuré", CALCULATE([Gain simulé], 'Dates'[Annee] = 2025)),
+    ROW("Contrôle", "Simulation", "Attendu", 1399386.04, "Mesuré", CALCULATE([Gain simulé], 'Dates'[Annee] = 2025, 'Remise'[Valeur] = -1, 'Volume'[Valeur] = -2, 'Pertes'[Valeur] = -10, 'Tarif'[Valeur] = 0, 'Unitaire'[Valeur] = 0)),
+    ROW("Contrôle", "Grain produit", "Attendu", 1, "Mesuré", CALCULATE(INT(ISBLANK([EBITDA])), 'Dates'[Annee] = 2025, 'Produits'[Produit] = 0)),
+    ROW("Contrôle", "WAPE forêt", "Attendu", 15.8960340103, "Mesuré", CALCULATE([WAPE RF] * 100, 'Dates'[Annee] = 2025))
+    )
+RETURN
+ADDCOLUMNS(
+    Essais,
+    "Statut",
+    IF(NOT ISBLANK([Mesuré]) && ABS([Mesuré] - [Attendu]) < 0.005, "OK", "À contrôler")
+)
+ORDER BY [Contrôle]

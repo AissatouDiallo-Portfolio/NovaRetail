@@ -1,0 +1,5 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+Aissatou_Diallo_NR.pbip 18 tables, 15 relations, 71 mesures, 5 rôles.
+11 pages, 242 objets, 9 signets, 237 références visuelles examinées.
+Structure hors Desktop uniquement. Aucun calcul DAX ni contrôle de sécurité effectif.

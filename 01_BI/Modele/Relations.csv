@@ -1,0 +1,16 @@
+﻿Origine du filtre;Détail filtré;Cardinalité;Statut;Propagation
+Fournisseurs.Fournisseur;Produits.Fournisseur;one → many;Active;oneDirection
+Regions.Zone;Sites.Zone;one → many;Active;oneDirection
+Dates.Date;Ventes.DateMois;one → many;Active;oneDirection
+Sites.Site;Ventes.Site;one → many;Active;oneDirection
+Produits.Produit;Ventes.Produit;one → many;Active;oneDirection
+Clients.Client;Ventes.Client;one → many;Active;oneDirection
+Dates.Date;Charges.DateMois;one → many;Active;oneDirection
+Regions.Zone;Charges.Zone;one → many;Active;oneDirection
+Dates.Date;Stocks.DateMois;one → many;Active;oneDirection
+Regions.Zone;Stocks.Zone;one → many;Active;oneDirection
+Produits.Produit;Stocks.Produit;one → many;Active;oneDirection
+Dates.Date;Budget.DateMois;one → many;Active;oneDirection
+Regions.Zone;Budget.Zone;one → many;Active;oneDirection
+Dates.Date;Previsions.DateMois;one → many;Active;oneDirection
+Regions.Zone;Previsions.Zone;one → many;Active;oneDirection

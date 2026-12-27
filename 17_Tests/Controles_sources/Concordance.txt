@@ -1,0 +1,23 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+     Indicateur      Observe      Attendu  Conforme
+        CA 2025 272094404.00 272094404.00         1
+    EBITDA 2025  33339795.00  33339795.00         1
+   Écart EBITDA  -5075858.00  -5075858.00         1
+        CA Nord  62159638.00  62159638.00         1
+     EBITDA Web    623565.00    623565.00         1
+  Gain scénario   1399386.04   1399386.04         1
+      Sans choc         0.00         0.00         1
+Projection 2026 279370771.00 279370771.00         1
+Regions : 5 lignes, 1 champs Excel, 1 champs SQLite concordants
+Fournisseurs : 4 lignes, 2 champs Excel, 2 champs SQLite concordants
+Produits : 12 lignes, 4 champs Excel, 4 champs SQLite concordants
+Clients : 2,400 lignes, 2 champs Excel, 2 champs SQLite concordants
+Sites : 151 lignes, 4 champs Excel, 4 champs SQLite concordants
+Dates : 48 lignes, 3 champs Excel, 3 champs SQLite concordants
+Ventes : 27,242 lignes, 10 champs Excel, 10 champs SQLite concordants
+Charges : 240 lignes, 3 champs Excel, 3 champs SQLite concordants
+Stocks : 2,880 lignes, 7 champs Excel, 7 champs SQLite concordants
+Budget : 240 lignes, 4 champs Excel, 4 champs SQLite concordants
+Previsions : 60 lignes, 6 champs Excel, 6 champs SQLite concordants
+Contrôles réussis. Les expressions DAX, M et la sécurité restent à tester dans Desktop.

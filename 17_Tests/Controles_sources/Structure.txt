@@ -1,0 +1,6 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+11 pages, 242 visuels, 91 actions, 9 signets. Cibles et géométrie cohérentes.
+18 tables, 71 mesures. Références, parenthèses et sources embarquées vérifiées.
+15 relations. Cardinalités, sens et clés réconciliés dans les instantanés.
+5 périmètres de sécurité réconciliés. Exécution des rôles à vérifier dans Desktop.

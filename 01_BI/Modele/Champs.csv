@@ -1,0 +1,64 @@
+﻿Table;Champ;Type;Visibilité;Définition
+Regions;Zone;string;Visible;Regions • Zone
+Fournisseurs;Fournisseur;int64;Visible;Fournisseurs • Fournisseur
+Fournisseurs;Nom;string;Visible;Fournisseurs • Nom
+Produits;Produit;int64;Visible;Produits • Produit
+Produits;Libelle;string;Visible;Produits • Libelle
+Produits;Famille;string;Visible;Produits • Famille
+Produits;Fournisseur;int64;Visible;Produits • Fournisseur
+Clients;Client;int64;Visible;Clients • Client
+Clients;Segment;string;Visible;Clients • Segment
+Sites;Site;int64;Visible;Sites • Site
+Sites;Zone;string;Visible;Sites • Zone
+Sites;Canal;string;Visible;Sites • Canal
+Sites;Enseigne;string;Visible;Sites • Enseigne
+Dates;Periode;int64;Visible;Dates • Periode
+Dates;Annee;int64;Visible;Dates • Annee
+Dates;Mois;int64;Visible;Dates • Mois
+Dates;Date;dateTime;Visible;Date civile unique.
+Dates;Trimestre;string;Visible;Trimestre civil.
+Dates;MoisCourt;string;Visible;Libellé abrégé, tri du premier au dernier mois.
+Ventes;Ticket;int64;Visible;Ventes • Ticket
+Ventes;Periode;int64;Masqué;Ventes • Periode
+Ventes;Site;int64;Visible;Ventes • Site
+Ventes;Produit;int64;Visible;Ventes • Produit
+Ventes;Client;int64;Visible;Ventes • Client
+Ventes;Qte;int64;Visible;Ventes • Qte
+Ventes;Poids;int64;Visible;Ventes • Poids
+Ventes;Prix;int64;Visible;Ventes • Prix
+Ventes;Rabais;int64;Visible;Ventes • Rabais
+Ventes;Cout;int64;Visible;Ventes • Cout
+Ventes;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Charges;Periode;int64;Masqué;Charges • Periode
+Charges;Zone;string;Visible;Charges • Zone
+Charges;Frais;int64;Visible;Charges • Frais
+Charges;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Stocks;Periode;int64;Masqué;Stocks • Periode
+Stocks;Zone;string;Visible;Stocks • Zone
+Stocks;Produit;int64;Visible;Stocks • Produit
+Stocks;Valeur;int64;Visible;Stocks • Valeur
+Stocks;Dormant;int64;Visible;Stocks • Dormant
+Stocks;Rupture;int64;Visible;Stocks • Rupture
+Stocks;Perte;int64;Visible;Stocks • Perte
+Stocks;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Budget;Periode;int64;Masqué;Budget • Periode
+Budget;Zone;string;Visible;Budget • Zone
+Budget;Cible;int64;Visible;Budget • Cible
+Budget;Objectif;int64;Visible;Budget • Objectif
+Budget;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Previsions;Periode;int64;Masqué;Previsions • Periode
+Previsions;Zone;string;Visible;Previsions • Zone
+Previsions;RF;int64;Visible;Previsions • RF
+Previsions;Projection;int64;Visible;Previsions • Projection
+Previsions;ErreurRF;double;Visible;Previsions • ErreurRF
+Previsions;ErreurNaive;double;Visible;Previsions • ErreurNaive
+Previsions;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Tarif;Valeur;int64;Visible;Tarif • Valeur
+Unitaire;Valeur;int64;Visible;Unitaire • Valeur
+Volume;Valeur;int64;Visible;Volume • Valeur
+Remise;Valeur;int64;Visible;Remise • Valeur
+Pertes;Valeur;int64;Visible;Pertes • Valeur
+Postes;Poste;string;Visible;Postes • Poste
+Postes;Ordre;int64;Visible;Postes • Ordre
+Effets;Effet;string;Visible;Effets • Effet
+Effets;Ordre;int64;Visible;Effets • Ordre

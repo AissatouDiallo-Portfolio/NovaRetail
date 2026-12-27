@@ -1,0 +1,8 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+NovaRetail 18 15 5
+measures 71
+refs [('Produits', 'Fournisseurs'), ('Sites', 'Regions'), ('Ventes', 'Dates'), ('Ventes', 'Sites'), ('Ventes', 'Produits'), ('Ventes', 'Clients'), ('Charges', 'Dates'), ('Charges', 'Regions'), ('Stocks', 'Dates'), ('Stocks', 'Regions'), ('Stocks', 'Produits'), ('Budget', 'Dates'), ('Budget', 'Regions'), ('Previsions', 'Dates'), ('Previsions', 'Regions')]
+[('Zone_Est', 1), ('Zone_Nord', 1), ('Zone_Ouest', 1), ('Zone_Sud', 1), ('Zone_Web', 1)]
+TMDL ok 18 71

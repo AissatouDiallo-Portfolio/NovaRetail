@@ -1,0 +1,291 @@
+// Aissatou Diallo / NovaRetail
+// Ventes / Exploitation — Unités sur le périmètre sélectionné.
+Unités =
+SUMX(Ventes,'Ventes'[Qte]*'Ventes'[Poids])
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Unités N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Unités], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Brut sur le périmètre sélectionné.
+Brut =
+SUMX(Ventes,'Ventes'[Qte]*'Ventes'[Poids]*'Ventes'[Prix]/100)
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Brut N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Brut], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Remises HT sur le périmètre sélectionné.
+Remises HT =
+SUMX(Ventes,'Ventes'[Qte]*'Ventes'[Poids]*'Ventes'[Rabais]/100)
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Remises HT N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Remises HT], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Achats sur le périmètre sélectionné.
+Achats =
+SUMX(Ventes,'Ventes'[Qte]*'Ventes'[Poids]*'Ventes'[Cout]/100)
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Achats N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Achats], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Frais fixes sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Frais fixes =
+IF([Périmètre zone] = 1, SUM('Charges'[Frais]))
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Frais fixes N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Frais fixes], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Pertes de stock sur le périmètre sélectionné.
+Pertes de stock =
+IF(NOT ISFILTERED(Sites) && NOT ISCROSSFILTERED(Clients), SUM('Stocks'[Perte]))
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Pertes de stock N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Pertes de stock], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Clients actifs sur le périmètre sélectionné.
+Clients actifs =
+DISTINCTCOUNT('Ventes'[Client])
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Clients actifs N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Clients actifs], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Tickets panel sur le périmètre sélectionné.
+Tickets panel =
+COUNTROWS(Ventes)
+
+// Ventes / Exploitation — Ruptures sur le périmètre sélectionné.
+Ruptures =
+IF(NOT ISFILTERED(Sites) && NOT ISCROSSFILTERED(Clients), SUM('Stocks'[Rupture]))
+
+// Ventes / Exploitation — Budget CA sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Budget CA =
+IF([Périmètre zone] = 1, SUM('Budget'[Cible]))
+
+// Ventes / Exploitation — Cible EBITDA sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Cible EBITDA =
+IF([Périmètre zone] = 1, SUM('Budget'[Objectif]))
+
+// Ventes / Exploitation — Projection 2026 sur les mêmes mois de référence 2025. La projection est calculée en Python.
+CA prévu =
+IF([Périmètre zone] = 1, SUM('Previsions'[Projection]))
+
+// Ventes / Compte de résultat — CA net sur le périmètre sélectionné.
+CA net =
+[Brut]-[Remises HT]
+
+// Ventes / Compte de résultat — Marge brute sur le périmètre sélectionné.
+Marge brute =
+[CA net]-[Achats]
+
+// Ventes / Compte de résultat — EBITDA sur le périmètre sélectionné. Vide hors du grain zone et mois.
+EBITDA =
+IF([Périmètre zone] = 1, [Marge brute]-[Frais fixes]-[Pertes de stock])
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+CA net N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([CA net], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Marge brute N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Marge brute], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+EBITDA N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([EBITDA], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Indicateurs — Marge EBITDA sur le périmètre sélectionné.
+Marge EBITDA =
+DIVIDE([EBITDA],[CA net])
+
+// Ventes / Indicateurs — Taux de marge sur le périmètre sélectionné.
+Taux de marge =
+DIVIDE([Marge brute],[CA net])
+
+// Ventes / Indicateurs — Taux de remise sur le périmètre sélectionné.
+Taux de remise =
+DIVIDE([Remises HT],[Brut])
+
+// Ventes / Indicateurs — CA net par ticket pondéré.
+Panier =
+DIVIDE([CA net], SUM('Ventes'[Poids]))
+
+// Ventes / Indicateurs — Fréquence sur le périmètre sélectionné.
+Fréquence =
+DIVIDE([Tickets panel],[Clients actifs])
+
+// Ventes / Indicateurs — Atterrissage CA sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Atterrissage CA =
+IF([Périmètre zone] = 1, [CA net]-[Budget CA])
+
+// Ventes / Indicateurs — Écart EBITDA sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Écart EBITDA =
+IF([Périmètre zone] = 1, [EBITDA]-[Cible EBITDA])
+
+// Ventes / Indicateurs — Évolution CA sur le périmètre sélectionné.
+Évolution CA =
+DIVIDE([CA net]-[CA net N-1],[CA net N-1])
+
+// Ventes / Indicateurs — Cumul depuis le premier janvier, y compris les mois antérieurs au mois affiché.
+CA cumulé =
+IF(HASONEVALUE('Dates'[Annee]), TOTALYTD([CA net], 'Dates'[Date]))
+
+// Ventes / Indicateurs — Part des clients de la période N-1 ayant aussi acheté en N. Le client est compté une fois.
+Rétention =
+VAR Actifs = VALUES('Ventes'[Client])
+VAR Avant = CALCULATETABLE(VALUES('Ventes'[Client]), SAMEPERIODLASTYEAR('Dates'[Date]))
+RETURN IF(HASONEVALUE('Dates'[Annee]), DIVIDE(COUNTROWS(INTERSECT(Actifs, Avant)), COUNTROWS(Avant)))
+
+// Ventes / Indicateurs — WAPE RF sur le périmètre sélectionné. Vide hors du grain zone et mois.
+WAPE RF =
+IF([Périmètre zone] = 1, DIVIDE(SUM('Previsions'[ErreurRF]),[CA témoin]))
+
+// Ventes / Indicateurs — WAPE naïf sur le périmètre sélectionné. Vide hors du grain zone et mois.
+WAPE naïf =
+IF([Périmètre zone] = 1, DIVIDE(SUM('Previsions'[ErreurNaive]),[CA témoin]))
+
+// Ventes / Indicateurs — Achats de la période rapportés à la moyenne des stocks de clôture.
+Rotation =
+IF(NOT ISFILTERED(Sites) && NOT ISCROSSFILTERED(Clients), DIVIDE([Achats], AVERAGEX(VALUES('Dates'[Periode]), CALCULATE(SUM('Stocks'[Valeur])))))
+
+// Ventes / Inventaire — Encours au dernier mois sélectionné. Les mois ne sont jamais additionnés.
+Stock final =
+IF(NOT ISFILTERED(Sites) && NOT ISCROSSFILTERED(Clients), VAR finMois = MAX('Dates'[Periode]) RETURN CALCULATE(SUM('Stocks'[Valeur]), KEEPFILTERS('Dates'[Periode] = finMois)))
+
+// Ventes / Inventaire — Encours au dernier mois sélectionné. Les mois ne sont jamais additionnés.
+Dormant =
+IF(NOT ISFILTERED(Sites) && NOT ISCROSSFILTERED(Clients), VAR finMois = MAX('Dates'[Periode]) RETURN CALCULATE(SUM('Stocks'[Dormant]), KEEPFILTERS('Dates'[Periode] = finMois)))
+
+// Ventes / Exploitation — Part dormante sur le périmètre sélectionné.
+Part dormante =
+DIVIDE([Dormant],[Stock final])
+
+// Ventes / Indicateurs — CA cumulé des produits classés par ventes décroissantes. Ex æquo par libellé croissant.
+Cumul Pareto =
+VAR seuil = [CA net]
+VAR refProduit = SELECTEDVALUE('Produits'[Libelle])
+VAR groupe = ALLSELECTED('Produits'[Libelle])
+VAR cumul = SUMX(FILTER(groupe, [CA net] > seuil || ([CA net] = seuil && 'Produits'[Libelle] <= refProduit)), [CA net])
+RETURN IF(HASONEVALUE('Produits'[Libelle]), DIVIDE(cumul, CALCULATE([CA net], groupe)))
+
+// Ventes / Compte de résultat — Compte sur le périmètre sélectionné.
+Compte =
+SWITCH(SELECTEDVALUE('Postes'[Poste]),"CA net",[CA net],"Achats",[Achats],"Marge brute",[Marge brute],"Pertes de stock",[Pertes de stock],"Frais fixes",[Frais fixes],"EBITDA",[EBITDA])
+
+// Ventes / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Compte N-1 =
+IF(HASONEVALUE('Dates'[Annee]), CALCULATE([Compte], SAMEPERIODLASTYEAR('Dates'[Date])))
+
+// Ventes / Exploitation — Delta compte sur le périmètre sélectionné.
+Delta compte =
+IF(NOT ISBLANK([Compte N-1]), [Compte] - [Compte N-1])
+
+// Ventes / Décomposition — Effet Volume sur le périmètre sélectionné.
+Effet Volume =
+IF(NOT ISBLANK([CA net N-1]), (DIVIDE([Unités],[Unités N-1],1)-1)*[Marge brute N-1])
+
+// Ventes / Décomposition — Effet Mix sur le périmètre sélectionné.
+Effet Mix =
+IF(NOT ISBLANK([CA net N-1]), SUMX(VALUES('Produits'[Produit]),IF([Unités N-1]>0,(DIVIDE([Unités],[Unités N-1],0)-1)*[Marge brute N-1],[Marge brute]))-[Effet Volume])
+
+// Ventes / Décomposition — Effet Tarif sur le périmètre sélectionné.
+Effet Tarif =
+IF(NOT ISBLANK([CA net N-1]), SUMX(VALUES('Produits'[Produit]),IF([Unités N-1]>0,[Brut]-[Brut N-1]*DIVIDE([Unités],[Unités N-1]),0)))
+
+// Ventes / Décomposition — Effet Remises sur le périmètre sélectionné.
+Effet Remises =
+IF(NOT ISBLANK([CA net N-1]), -SUMX(VALUES('Produits'[Produit]),IF([Unités N-1]>0,[Remises HT]-[Remises HT N-1]*DIVIDE([Unités],[Unités N-1]),0)))
+
+// Ventes / Décomposition — Effet Coût unitaire sur le périmètre sélectionné.
+Effet Coût unitaire =
+IF(NOT ISBLANK([CA net N-1]), -SUMX(VALUES('Produits'[Produit]),IF([Unités N-1]>0,[Achats]-[Achats N-1]*DIVIDE([Unités],[Unités N-1]),0)))
+
+// Ventes / Décomposition — Effet Pertes sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Effet Pertes =
+IF(NOT ISBLANK([CA net N-1]), IF([Périmètre zone] = 1, [Pertes de stock N-1]-[Pertes de stock]))
+
+// Ventes / Décomposition — Effet Frais sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Effet Frais =
+IF(NOT ISBLANK([CA net N-1]), IF([Périmètre zone] = 1, [Frais fixes N-1]-[Frais fixes]))
+
+// Ventes / Décomposition — Contribution sur le périmètre sélectionné.
+Contribution =
+IF(NOT ISBLANK([CA net N-1]), SWITCH(SELECTEDVALUE('Effets'[Effet]),"Volume",[Effet Volume],"Mix",[Effet Mix],"Tarif",[Effet Tarif],"Remises",[Effet Remises],"Coût unitaire",[Effet Coût unitaire],"Pertes",[Effet Pertes],"Frais",[Effet Frais]))
+
+// Ventes / Simulation — Choc Tarif sur le périmètre sélectionné.
+Choc Tarif =
+DIVIDE(SELECTEDVALUE('Tarif'[Valeur],0),100)
+
+// Ventes / Simulation — Choc Unitaire sur le périmètre sélectionné.
+Choc Unitaire =
+DIVIDE(SELECTEDVALUE('Unitaire'[Valeur],0),100)
+
+// Ventes / Simulation — Choc Volume sur le périmètre sélectionné.
+Choc Volume =
+DIVIDE(SELECTEDVALUE('Volume'[Valeur],0),100)
+
+// Ventes / Simulation — Choc Remise sur le périmètre sélectionné.
+Choc Remise =
+DIVIDE(SELECTEDVALUE('Remise'[Valeur],0),100)
+
+// Ventes / Simulation — Choc Pertes sur le périmètre sélectionné.
+Choc Pertes =
+DIVIDE(SELECTEDVALUE('Pertes'[Valeur],0),100)
+
+// Ventes / Simulation — Le choc de remise est exprimé en points. Les autres leviers sont relatifs. Taux plafonné entre 0 et 100 %.
+CA simulé =
+[Brut] * (1 + [Choc Tarif]) * (1 - MIN(1, MAX(0, [Taux de remise] + [Choc Remise]))) * (1 + [Choc Volume])
+
+// Ventes / Simulation — Coût simulé sur le périmètre sélectionné.
+Coût simulé =
+[Achats]*(1+[Choc Unitaire])*(1+[Choc Volume])
+
+// Ventes / Simulation — Pertes simulées sur le périmètre sélectionné.
+Pertes simulées =
+[Pertes de stock]*(1+[Choc Pertes])
+
+// Ventes / Simulation — EBITDA simulé sur le périmètre sélectionné. Vide hors du grain zone et mois.
+EBITDA simulé =
+IF([Périmètre zone] = 1, [CA simulé]-[Coût simulé]-[Pertes simulées]-[Frais fixes])
+
+// Ventes / Simulation — Gain simulé sur le périmètre sélectionné. Vide hors du grain zone et mois.
+Gain simulé =
+IF([Périmètre zone] = 1, [EBITDA simulé]-[EBITDA])
+
+// Ventes / Simulation — Marge simulée sur le périmètre sélectionné.
+Marge simulée =
+DIVIDE([EBITDA simulé],[CA simulé])
+
+// Ventes / Exploitation — Delta EBITDA sur le périmètre sélectionné.
+Delta EBITDA =
+IF(NOT ISBLANK([EBITDA N-1]), [EBITDA] - [EBITDA N-1])
+
+// Ventes / Lecture — Rang des références visibles par CA.
+Ordre des références =
+IF(HASONEVALUE('Produits'[Libelle]), RANKX(ALLSELECTED('Produits'[Libelle]), [CA net], , DESC, DENSE))
+
+// Ventes / Prévision — Ventes sur la seule année du test 2025, conservant zone et mois.
+CA témoin =
+IF([Périmètre zone] = 1, CALCULATE([CA net], KEEPFILTERS('Dates'[Annee] = 2025)))
+
+// Ventes / Prévision — Estimation historique pour le test 2025, à distinguer de la projection 2026. Vide hors du grain zone et mois.
+Prévision test =
+IF([Périmètre zone] = 1, SUM('Previsions'[RF]))
+
+// Ventes / Contrôles — Différence entre les sept effets et la variation du résultat. Attendu zéro.
+Contrôle du pont =
+IF(NOT ISBLANK([Delta EBITDA]), [Delta EBITDA] - SUMX(ALL(Effets), [Contribution]))
+
+// Ventes / Lecture — CA des douze derniers mois complets aux clôtures mensuelles.
+CA mobile 12 mois =
+VAR fin = MAX('Dates'[Date])
+RETURN IF(fin >= DATE(2022, 12, 31), CALCULATE([CA net], REMOVEFILTERS('Dates'), DATESINPERIOD('Dates'[Date], fin, -12, MONTH)))
+
+// Ventes / Contrôles — Autorise la comparaison aux frais et objectifs disponibles par zone et mois uniquement.
+Périmètre zone =
+IF(ISFILTERED(Sites) || ISCROSSFILTERED(Clients) || ISCROSSFILTERED(Produits), 0, 1)

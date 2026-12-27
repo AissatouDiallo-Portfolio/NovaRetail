@@ -1,0 +1,10 @@
+// Aissatou Diallo / NovaRetail
+let
+    Binaire = Binary.FromText(Text.Combine({"H4sIAAAAAAACA52aTWtUQRRE/4q8dYSu/m6XShZuFMxCUFwoPjQgM5rMrCT/3QEx1HWVql1eSPfQl8OZmT75+Hu7uT3t24t0tX04Hi4/bG+Od1+3q+3V58PnH5fHl8fz6fbXeb/86vpwv99++/tH756lhO3h6t96PK5/e97vT0/bINMG+XGDm/MTX7/Q8vK4/Pqpr15peTWO32h9c47faYOuH3/Q8qEff9LyaRx/0fplHB+J8Uny+RHwgzwAMH3I+gTA/KE4I2AEUfURMIJo+giYQHRjBMwghjMCxhBTHwFjiCWPIDOF2bBgZgyzo8EcNKh7MDOHWRdhZgqzYcLMGGZHhZlBzLoLM3OYdRlmpjAbNsyMYXZ0WBjEouuwMIdF12FhCouhwxLejh0dFgax6DoszGHRdViYwmLosDCGxdFhYRCLrsPCHBZdh5UprIYOK2NYHR1WBrHqOqzMYdV1WMPnQkOHlTGsjg4rg1h1HVbmsOo6rExhNXRYGcPq6LAxiE3XYWMOm67DxhQ2Q4eNMWyODhuD2HQdtvAFRddhYwqbocPGGDZHh41BbLoOG3PYdB12prAbOuyMYXd02BnEruuwM4dd12FnCruhw84YdkeHPXxR1nXYmcOu67Azhd3QYWcMu6PDwSAOXYeDORy6DgdTOAwdDsZwODocDOLQdTiYw6HrcDCFw9DhCBc2jg4Hgzh0HQ7mcOg6nEzhNHQ4GcPp6HAyiFPX4WQOp67DyRROQ4eTMZyODieDOHUdTuZw6jqc4ebQ0OFkDKejw8UgLl2Hizlcug4XU7gMHS7GcDk6XAzi0nW4mMOl63AxhcvQ4WIMl6PDxSAuXYcrXGHLOkSKN9i6DxETSjKEiBBRLk/qFBAyyuVJH0O4xU7VGEO4x07NGUO4yk5dH0O4yk5DH0O4yU7TGEO4y06GGBGjil5V8F9VkdWImFWMroLYVZywghhW9LKCWFb0tIKYVoy2gthWnLiCGFf0uoJYV/S8gpBXYPQVhL4CJ7Agx9KnKzIUFuiJBSGxwGgsCI0FTmRBiCzQKwtCZYGeWRAyC4zOgtBZ4IQWhNACvbQglBboqQUhtcBoLSgxPTuKDLEFem1BqC3QcwtCboHRWxB6C5zgghBcoBcXhOICPbkgJBcYzQWhucCJLgjRBXp1Qagu0LMLavxfCEORobvACS8I4QV6eUEoL9DTC0J6gdFeENoLnPiCEF9A9eX9/oU2eH047XeH/RQ3uH5+//34c3v49AfKaHULXCYAAA=="}), BinaryEncoding.Base64),
+    Copie = Table.FromRecords(Json.Document(Binary.Decompress(Binaire, Compression.GZip))),
+    Donnees = if CheminExcel = null or Text.Trim(CheminExcel) = "" then Copie else Excel.Workbook(File.Contents(CheminExcel),null,true){[Item="NR_Sites",Kind="Table"]}[Data],
+    Resultat = Table.TransformColumnTypes(Donnees, {{"Site", Int64.Type}, {"Zone", type text}, {"Canal", type text}, {"Enseigne", type text}}, "fr-FR"),
+    Cles = {"Site"},
+    Controle = if Table.RowCount(Resultat) <> 151 or Table.RowCount(Table.Distinct(Resultat, Cles)) <> 151 or List.Contains(List.Combine(Table.ToColumns(Table.SelectColumns(Resultat, Cles))),null) then error "Sites : cardinalité ou clé invalide pour cette édition" else Resultat
+in
+    Controle

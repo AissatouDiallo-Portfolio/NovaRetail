@@ -1,0 +1,21 @@
+Aissatou Diallo / NovaRetail / Archive des contrôles V2
+
+Budget.pq Parse Ok ok
+Charges.pq Parse Ok ok
+CheminExcel.pq Parse Ok ok
+Clients.pq Parse Ok ok
+Dates.pq Parse Ok ok
+Effets.pq Parse Ok ok
+Fournisseurs.pq Parse Ok ok
+Pertes.pq Parse Ok ok
+Postes.pq Parse Ok ok
+Previsions.pq Parse Ok ok
+Produits.pq Parse Ok ok
+Regions.pq Parse Ok ok
+Remise.pq Parse Ok ok
+Sites.pq Parse Ok ok
+Stocks.pq Parse Ok ok
+Tarif.pq Parse Ok ok
+Unitaire.pq Parse Ok ok
+Ventes.pq Parse Ok ok
+Volume.pq Parse Ok ok

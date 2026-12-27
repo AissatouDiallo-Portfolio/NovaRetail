@@ -1,0 +1,13 @@
+// Aissatou Diallo / NovaRetail
+// Résultats de tous les périmètres hors rôle. Pour la sécurité, utiliser aussi Afficher comme dans le rapport.
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Regions'[Zone],
+        "Points de vente", COUNTROWS('Sites'),
+        "Ventes", [CA net],
+        "EBITDA", [EBITDA],
+        "Écart EBITDA", [Écart EBITDA]
+    ),
+    'Dates'[Annee] = 2025
+)

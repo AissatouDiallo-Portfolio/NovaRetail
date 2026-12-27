@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="author" content="Aissatou Diallo"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Étude de rentabilité sur quatre ans. Tableau de bord de 150 magasins et d’un site marchand, analyse des remises, des coûts et des stocks.">
+<title>NovaRetail • Une enquête sur la marge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#debut" class="logo"><i>N</i> NovaRetail</a><nav><a href="#explorer">Tableau de bord</a><a href="#preuve">Méthode</a><a href="#films">Vidéo</a></nav></header>
+<main>
+<section id="debut" class="hero">
+<div class="lede"><small>ÉTUDE DE CAS &nbsp; / &nbsp; FINANCE ET DATA</small><h1>Où passe<br>la <em>marge&nbsp;?</em></h1>
+<p>En 2025, les ventes de NovaRetail progressent de 14,5&nbsp;%. Pourtant, l’enseigne perd 6,50&nbsp;M€ d’EBITDA en un an.</p>
+<a class="cta" href="#explorer">Explorer les résultats <span>↓</span></a>
+</div><img src="boutique.jpg" width="900" height="900" alt="Sacs orange et prune et ruban de papier sur un présentoir lilas">
+</section>
+<section class="context"><div><strong>150</strong>magasins et un site marchand</div><div><strong>27 242</strong>tickets simulés sur quatre ans</div><div><strong>3,01 %</strong>de baisse des volumes annulerait le gain d’un point de remise en moins</div></section>
+<section id="explorer" class="part">
+<small>01 &nbsp; / &nbsp; ANALYSE INTERACTIVE</small>
+<div class="row"><h2>Du réseau au ticket</h2><a class="link" href="NovaRetail.html" target="_blank" rel="noopener">Ouvrir en grand ↗</a></div>
+<p>Choisissez le Web dans la vue de direction. Ouvrez Finance pour décomposer la baisse du résultat, puis Scénarios pour réduire les remises d’un point et les volumes de 2&nbsp;%.</p>
+<iframe src="NovaRetail.html" loading="lazy" title="Tableau de bord interactif NovaRetail, huit vues" allowfullscreen></iframe>
+<p class="note">La version web utilise les données simulées du modèle Power BI. Sur mobile, faites défiler le rapport horizontalement ou ouvrez-le en grand.</p>
+</section>
+<section id="preuve" class="part explain">
+<div><small>02 &nbsp; / &nbsp; LA MÉTHODE</small><h2>Comment isoler<br>les causes&nbsp;?</h2><p>La hausse des coûts unitaires enlève 11,62&nbsp;M€ à l’EBITDA. Les remises par article en retirent 9,03&nbsp;M€ de plus. Ces effets sont calculés avec les quantités de 2025.</p></div>
+<div><details open><summary>SQL et Python</summary><p>Les requêtes agrègent les ventes par mois et par zone avant la jointure avec les charges. Un contrôle automatisé vérifie que les sept effets expliquent la totalité de l’écart annuel.</p></details>
+<details><summary>Power BI et Excel</summary><p>Les mesures DAX comparent les périodes et recalculent les marges selon la zone. Le modèle financier met en regard le réalisé, le budget et les hypothèses mensuelles de 2026.</p></details>
+<details><summary>Prévisions et limites</summary><p>Sur 2025, l’erreur absolue pondérée atteint 15,9&nbsp;% pour la forêt aléatoire et 16,1&nbsp;% pour le report de l’année précédente. Cet avantage demande confirmation sur plusieurs périodes.</p></details>
+<details><summary>Décision à tester</summary><p>Tester une baisse d’un point du taux de remise pendant huit semaines. Comparer l’évolution de la marge et des ruptures dans des boutiques pilotes et témoins avant de généraliser.</p></details></div>
+</section>
+<section id="films" class="part"><small>03 &nbsp; / &nbsp; DÉMONSTRATION</small><h2>Le rapport en pratique</h2><section class="movies">
+<article style="grid-column:1/-1"><video controls playsinline preload="metadata" src="../14_Videos/NR_PowerBI_Aissatou_Diallo.mp4" aria-label="Aperçu Power BI"></video><h3>Le rapport Power BI</h3><p>Ventes, marge et résultat par zone. Simulation de navigation réalisée à partir des pages du projet PBIP. <a href="../14_Videos/NR_PowerBI_Aissatou_Diallo.mp4">Ouvrir la vidéo</a></p></article>
+
+</section></section>
+</main><footer>Aissatou Diallo &nbsp; / &nbsp; NovaRetail &nbsp; / &nbsp; Étude indépendante sur données simulées <a href="#debut">Retour en haut ↑</a></footer>
+</body></html>

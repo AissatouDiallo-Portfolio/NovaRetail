@@ -1,0 +1,6 @@
+﻿Rôle;Droit modèle;Table;Condition
+Zone_Est;read;Regions;"'Regions'[Zone] = ""Est"""
+Zone_Nord;read;Regions;"'Regions'[Zone] = ""Nord"""
+Zone_Ouest;read;Regions;"'Regions'[Zone] = ""Ouest"""
+Zone_Sud;read;Regions;"'Regions'[Zone] = ""Sud"""
+Zone_Web;read;Regions;"'Regions'[Zone] = ""Web"""
